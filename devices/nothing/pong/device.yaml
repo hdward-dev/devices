@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: Apache-2.0
+# PaeoniaOS Declarative Device Porting Recipe — Nothing Phone (2) (pong / Snapdragon 8+ Gen 1)
+schema_version: "1.0"
+
+device:
+  vendor: "Nothing"
+  model: "Nothing Phone (2)"
+  codename: "pong"
+  model_number: "A065"
+  form_factor: "phone"
+  arch: "arm64"
+
+soc:
+  family: "nothing-sm8475"
+  cpu_clusters: "1x Cortex-X2 + 3x Cortex-A710 + 4x Cortex-A510"
+  bsp_repo: "PaeoniaOS-Devices/nothing-sm8475-bsp"
+  bsp_profile: "nothing/pong"
+  kernel_repo: "PaeoniaOS-Devices/nothing-sm8475-kernel"
+
+compatibility:
+  core_min_version: "0.2.0"
+  builder_min_version: "0.2.0"
+
+# Stage 0: stock bootchain archival + early-bringup observability only.
+# Kernel track (decided): forward-port the latest Linux 6.18 GKI line (6.18.67)
+# to SM8475 via PaeoniaOS-Devices/nothing-sm8475-kernel. Nothing Phone (2) ships
+# a 5.15 GKI kernel, so 6.18 is a forward-port target, not the stock version;
+# PaeoniaOS/gki-sdk gates the 6.18 KMI/ABI before any flash.
+engineering_stage: "stage-0"
+
+bootloader:
+  official_unlock_required: true
+  ab_slots: true
+  target_slot: "b"
+
+kernel:
+  version: "6.18.67-gki"
+  branch: "main"
+  tag: "planned"
+  dtbo_target: "6.18.67-sm8475/dtbo/entry00_pong.dtbo"
+  lz4p_ultra: true
+  # Plan: pong-named forward-ports of the 6.18 HMOS kmod series; mapping table in
+  # nothing-sm8475-kernel/kmod/README.md. Names finalize when the kernel tree lands.
+  custom_kmods:
+    - "pong_hmos_ipc"
+    - "pong_hmos_syscompat"
+    - "pong_hmos_vip_bridge"
+    - "pong_rekernel_hmos"
+    - "pong_wdt_pm_guard"
+    - "pong_hmos_net_mem_qos"
+
+display:
+  driver: "qcom-drm-dpu-sm8475 (planned)"
+  resolution: "1080x2412"
+  max_refresh_hz: 120
+  ltpo: true
+  dpi: 394
+  dp_alt_mode: "DisplayPort over USB-C (verify)"
+
+gpu:
+  hardware: "Qualcomm Adreno 730"
+  primary_engine: "turnip"
+  tpidr_el0_trampoline: true
+  fallback_mesa_driver: "zink"
+
+sidecar:
+  enabled: true
+  bionic_api_level: 34
+  services:
+    - "vpu_qcom_vidc_hevc_av1"
+    - "camera_qcom_spectra_isp"
+    - "npu_qcom_hexagon_rpc"
+    - "ril_qcom_modem_5g_dualsim"
+
+selinux:
+  target_mode: "permissive"
+  enforcement_model: "permissive"
+  two_stage_boot_done: false
+  zero_neverallow: true
+
+power:
+  charge_bypass_percent: 80
+  standby_cpu_budget_pct: 3.0
+
+safety:
+  oled_bri_zero_guard: true
+  untouched_bootchain_partitions:
+    - "xbl_a"
+    - "xbl_b"
+    - "abl_a"
+    - "abl_b"
+    - "tz_a"
+    - "tz_b"
+    - "hyp_a"
+    - "hyp_b"
+    - "devcfg_a"
+    - "devcfg_b"
+    - "aop_a"
+    - "aop_b"
+    - "keymaster_a"
+    - "keymaster_b"
+    - "gpt"
+  ufs_readonly_partitions:
+    - "persist"
+    - "modem_a"
+    - "modem_b"
+    - "fsg"
+    - "fsc"
+    - "modemst1"
+    - "modemst2"
+    - "mdtp_a"
+    - "mdtp_b"
+
+byof_inputs:
+  zero_remote_blobs: true
+  local_partitions:
+    - "vendor_a"
+    - "odm_a"
+    - "vendor_boot_a"
+    - "dtbo_a"

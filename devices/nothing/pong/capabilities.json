@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "codename": "pong",
+  "model": "Nothing Phone (2)",
+  "soc": "nothing-sm8475",
+  "engineering_stage": "stage-0",
+  "controls": {
+    "ltpo_adaptive_refresh": [1, 10, 24, 30, 60, 90, 120],
+    "always_on_display": true,
+    "adreno_turnip_mesa": true,
+    "android_container": true,
+    "dual_slot_flasher": true,
+    "dp_alt_mode": false,
+    "wifi_hal_qcom_wcn6855": true,
+    "npu_qcom_hexagon_oss_adapter": false,
+    "euicc_lpa": false,
+    "glyph_led_interface": {
+      "supported": false,
+      "note": "Nothing Glyph LED MCU (SPI/I2C) is a device-specific peripheral; planned as a Sidecar service or native open-source driver."
+    }
+  }
+}

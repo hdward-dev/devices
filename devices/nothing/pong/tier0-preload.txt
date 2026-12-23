@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+# Nothing Phone (2) (pong) Unified 16-Worker EROFS Hot-Code Uncompressed List (>= 64 KiB)
+/system/lib64/librender_service_base.z.so
+/system/lib64/librender_service.z.so
+/system/lib64/platformsdk/libace_compatible.z.so
+/system/lib64/chipset-pub-sdk/libipc_single.z.so
+/vendor/lib64/libdisplay_composer_vdi_impl.z.so
+/vendor/lib64/libdisplay_buffer_vdi_impl.z.so
